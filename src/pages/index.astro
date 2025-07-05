@@ -1,0 +1,34 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import LibroCard from '../components/LibroCard.astro';
+import HeroAnimado from '../components/HeroAnimado.astro'; // Importamos el nuevo componente
+import libros from '../data/libros.json';
+import type { Libro } from '../types';
+---
+
+<Layout title="Ebooks de Programación y Diseño">
+  <main class="container mx-auto px-4 py-8">
+    <HeroAnimado title="Nuestra Colección de Ebooks" />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {libros.map((libro: Libro) => (
+        <LibroCard libro={libro} />
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { gsap } from 'gsap';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.from(".libro-card", {
+      duration: 0.8,
+      opacity: 0,
+      y: 30,
+      stagger: 0.2, // Anima una tarjeta después de la otra
+      ease: "power3.out",
+      delay: 0.5 // Dar tiempo a que el hero termine su animación
+    });
+  });
+</script>

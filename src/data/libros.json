@@ -1,0 +1,33 @@
+
+[
+  {
+    "id": 1,
+    "slug": "el-secreto-de-astro",
+    "titulo": "El Secreto de Astro",
+    "descripcion": "Descubre cómo construir sitios web increíblemente rápidos y eficientes con el framework que está revolucionando el desarrollo web. Una guía completa desde cero hasta el despliegue.",
+    "precio": "15.00",
+    "moneda": "USD",
+    "portada": "/images/portada-astro.png",
+    "fragmento": "En el capítulo 1, exploraremos la arquitectura de islas de Astro..."
+  },
+  {
+    "id": 2,
+    "slug": "react-interactivo",
+    "titulo": "React Interactivo con GSAP",
+    "descripcion": "Lleva tus componentes de React al siguiente nivel. Aprende a integrar GSAP para crear animaciones fluidas y profesionales que cautivarán a tus usuarios.",
+    "precio": "18.50",
+    "moneda": "USD",
+    "portada": "/images/portada-react-gsap.png",
+    "fragmento": "La clave para una animación de alto rendimiento en React es el uso de `useRef`..."
+  },
+  {
+    "id": 3,
+    "slug": "la-magia-del-css-moderno",
+    "titulo": "La Magia del CSS Moderno",
+    "descripcion": "Domina las técnicas más avanzadas de CSS, incluyendo Grid, Flexbox y Custom Properties, para crear layouts complejos y diseños que antes parecían imposibles.",
+    "precio": "12.00",
+    "moneda": "USD",
+    "portada": "/images/portada-css.png",
+    "fragmento": "Olvídate de los `float`. Con CSS Grid, puedes definir una cuadrícula completa..."
+  }
+]

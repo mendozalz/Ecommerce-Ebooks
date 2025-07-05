@@ -1,0 +1,27 @@
+
+---
+// src/components/HeroAnimado.astro
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="hero-container text-center my-12">
+  <h1 id="main-title" class="text-4xl md:text-5xl font-bold opacity-0">{title}</h1>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.to("#main-title", {
+      opacity: 1,
+      y: -20, // Mover hacia arriba
+      duration: 1,
+      ease: "power3.out",
+      delay: 0.2
+    });
+  });
+</script>

@@ -1,0 +1,58 @@
+
+---
+// src/pages/libros/[slug].astro
+import Layout from '../../layouts/Layout.astro';
+import FormularioCompra from '../../components/FormularioCompra.jsx';
+import libros from '../../data/libros.json';
+import type { Libro } from '../../types';
+
+export async function getStaticPaths() {
+  return libros.map((libro: Libro) => ({
+    params: { slug: libro.slug },
+    props: { libro },
+  }));
+}
+
+const { libro } = Astro.props;
+---
+
+<Layout title={libro.titulo}>
+  <main class="container mx-auto px-4 py-8">
+    <div class="bg-white shadow-xl rounded-lg overflow-hidden">
+      <div class="md:flex">
+        <div class="md:flex-shrink-0">
+          <img class="h-96 w-full object-cover md:w-64" src={libro.portada} alt={`Portada de ${libro.titulo}`}>
+        </div>
+        <div class="p-8">
+          <h1 class="text-3xl font-bold mb-2">{libro.titulo}</h1>
+          <p class="text-gray-600 mb-4">{libro.descripcion}</p>
+          <div class="mb-4">
+            <span class="text-2xl font-bold text-blue-600">${libro.precio} {libro.moneda}</span>
+          </div>
+          <div class="mb-6">
+            <h3 class="font-bold text-lg mb-2">Fragmento de Muestra:</h3>
+            <p class="text-gray-700 italic border-l-4 border-gray-200 pl-4">{libro.fragmento}</p>
+          </div>
+          <button id="comprar-btn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-xl w-full md:w-auto">
+            ¡Lo quiero!
+          </button>
+        </div>
+      </div>
+
+      <div id="formulario-container" class="hidden mt-8">
+        <FormularioCompra libroTitulo={libro.titulo} client:load />
+      </div>
+
+    </div>
+  </main>
+
+<script>
+  const comprarBtn = document.getElementById('comprar-btn');
+  const formularioContainer = document.getElementById('formulario-container');
+
+  comprarBtn.addEventListener('click', () => {
+    formularioContainer.classList.remove('hidden');
+    comprarBtn.style.display = 'none'; // Ocultar el botón principal
+  });
+</script>
+</Layout>
